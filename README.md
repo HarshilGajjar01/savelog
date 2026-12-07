@@ -8,8 +8,8 @@ It works with any AI coding agent, or with none.
 
 ## Install
 ```sh
-git clone https://github.com/HarshilGajjar01/claude-savelog.git
-cd claude-savelog && sh install.sh
+git clone https://github.com/HarshilGajjar01/savelog.git
+cd savelog && sh install.sh
 ```
 This puts `savelog` in `~/.local/bin` and adds the `/savelog` command to every agent it finds:
 
