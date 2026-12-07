@@ -1,0 +1,17 @@
+#!/bin/sh
+# savelog: copy today's logs into a memory folder. Works with any AI agent or none.
+# Config via env: SAVELOG_LOG_DIR (default ./.remember), SAVELOG_MEM_DIR (default ./memory)
+set -eu
+LOG_DIR=${SAVELOG_LOG_DIR:-./.remember}
+MEM_DIR=${SAVELOG_MEM_DIR:-./memory}
+[ -d "$LOG_DIR" ] || { echo "savelog: log dir not found: $LOG_DIR" >&2; exit 1; }
+mkdir -p "$MEM_DIR/daily-logs"
+n=0
+for f in "$LOG_DIR"/today-*.md "$LOG_DIR"/today-*.md.done "$LOG_DIR"/recent.md "$LOG_DIR"/archive.md; do
+  [ -f "$f" ] || continue
+  b=$(basename "$f" .done)
+  cp "$f" "$MEM_DIR/daily-logs/$b"; n=$((n+1))
+done
+d=$(date +%Y-%m-%d)
+echo "copied $n file(s) to $MEM_DIR/daily-logs"
+echo "summary file: $MEM_DIR/daily-$d.md"
